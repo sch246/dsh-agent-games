@@ -3,7 +3,9 @@
 This host contains an embedded intent package at `.intent/`.
 
 - Start with `.intent/state/STATE.json` and `.intent/state/STATE.md` before changing, installing, maintaining, or uninstalling this package. Read the selected protocol when its semantics, format or bindings change, or when their interpretation is uncertain.
-- Preserve uncommitted files in `games/`; they are user content and are not migration scratch state.
+- Preserve uncommitted files in the configured games directory, including `packages/dsh-agent-games/games/`; they are user content and are not migration scratch state.
 - Use the installation and maintenance map in `.intent/state/STATE.md` to locate current commands, owned sources, data and verification. Read selected logs for the relevant decision; retained locks are optional recovery evidence.
 - Files outside `.intent/` are implementation evidence and may include user-owned content explicitly preserved by STATE.
 - No realization lock is selected. Do not describe the current source or deployment as accepted until the user confirms it.
+
+The root is a private development workspace. `packages/dsh-agent-games/` owns the installable package, source, tests, resources and build output; root scripts own build/typecheck/setup/inspect/remove. Use README and STATE for executable commands. Preserve npm identities and runtime data when changing package paths.
