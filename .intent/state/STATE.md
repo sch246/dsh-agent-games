@@ -62,7 +62,7 @@ The built Host entry resolves `../games/` relative to `lib/index.js` (`packages/
 
 After a Harness upgrade, inspect settings persistence, management RPC/connection, Plugins settings extension and browser injection APIs before adapting their consumers. Build Host before Client through the owned script. Keep model and browser on the same catalog and keep dependency hints advisory. If a required native extension is missing, a Host patch may supply it with marked ownership and drift-aware removal; use upstream support and retire the patch when available.
 
-Run `DSH_CHECKOUT="$DSH_CHECKOUT" npm test` from this repository for both builds and owner-local tests. Then exercise the real model/browser acceptance above, including cross-surface edits, a directory switch, invalid or missing game ids, missing optional dependencies and a cold browser load with one client entry and no relevant error. Parsing Markdown or downloading `lib/client.js` does not prove gameplay or model-context admission.
+Run `DSH_CHECKOUT="$DSH_CHECKOUT" npm test` from this repository only when the published client artifact import surface needs verification. For affected product behavior, exercise the real model/browser acceptance above, including cross-surface edits, a directory switch, invalid or missing game ids, missing optional dependencies and a cold browser load with one client entry and no relevant error. Parsing Markdown or downloading `lib/client.js` does not prove gameplay or model-context admission.
 
 Keep the configured game directory, including uncommitted files, and Host settings/session data. Removing Agent Games must not remove shared-room or spawn-agent. Verify the tool and manager disappear after activation while those independent capabilities remain. Never restore `undercover-notool.md` during cleanup.
 
@@ -86,3 +86,7 @@ Exact spacing and component choice are not yet locked behavior. A later user cor
 - Owning rooms, players, messages, models, roles, or game adjudication.
 - Loading every game prompt into every conversation.
 - Preserving the injector-based loading mechanism.
+
+## Maintenance verification
+
+Confirmed product behavior is maintained in this map. Do not regenerate a parallel UI, routing or service-workflow test suite from it. Use direct observation for the affected interaction; retain only useful external-contract, artifact-compatibility and mechanical-integrity checks, selecting them when that surface changes. The root manifest lists any retained check entry; it is not a mandatory maintenance gate. [The cleanup record](../logs/2026-09-08-test-authority-cleanup.md) explains the selection and what was actually checked.

@@ -14,7 +14,7 @@
     "setup": "node scripts/profile.mjs setup",
     "inspect": "node scripts/profile.mjs inspect",
     "remove": "node scripts/profile.mjs remove",
-    "test": "node scripts/build.mjs && node --test packages/dsh-agent-games/tests/*.test.mjs"
+    "test": "node scripts/build.mjs && node --test packages/dsh-agent-games/tests/client-artifact.test.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.13.3",

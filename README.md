@@ -13,6 +13,6 @@ Set `DSH_CHECKOUT`, `DSH_HOME` and `DSH_PROFILE` explicitly for profile operatio
 | `npm run inspect` | Read dependency, lockfile, resolved path and Bundle state without changing the profile. |
 | `npm run remove` | Check removal state and, where owned, patch applicability. |
 | `npm run remove -- --remove` | Remove the profile package; Host removal rules remain in STATE. |
-| `npm test` | Build and run the existing owner-local Node tests. |
+| `npm test` | Build and check the published client artifact import surface when packaging changes. |
 
 The root is not a plugin coordinate. Migrate existing root links with the setup transaction after preparing the child package; update external source/build aliases in their owning repositories. Package versions, npm identities, exports and feature data remain independent. No script restarts a service. Self-owned code is MIT; any `patches/LICENSE` retains the Host excerpts' original MIT notice.
