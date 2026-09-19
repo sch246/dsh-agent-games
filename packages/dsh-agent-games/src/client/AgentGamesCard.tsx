@@ -1,4 +1,4 @@
-/** Official Plugins-settings card for the Markdown game catalog. */
+/** Bundle configuration and game manager for the Markdown game catalog. */
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 import type { PluginInventorySnapshot } from '@deepseek-ai/dsh-api-remotes/client'
@@ -25,7 +25,7 @@ export interface AgentGamesCardInjected {
 }
 
 export type AgentGamesCardProps =
-  PropsRuntime<'settings.plugin.item'>
+  PropsRuntime<'plugins.bundle.config'>
   & PropsLocale<'settings.agentGames'>
   & InjectFace<AgentGamesCardInjected>
 
@@ -74,8 +74,12 @@ function dependencyLabel(
   return `${requirement} · ${t('dependencyReady')}`
 }
 
-/** Render the plugin configuration card and its expandable game-definition cards. */
+/** Render the native configuration view requested by the Plugins page. */
 export function AgentGamesCard(props: AgentGamesCardProps): ReactNode {
+  return props.view === 'summary' ? props.t('description') : <GameManagerCard {...props} />
+}
+
+function GameManagerCard(props: AgentGamesCardProps): ReactNode {
   const { settings, list, get, create, update, remove, inventory, t } = props
   const settingsView = useSyncExternalStore(
     listener => settings.subscribe(listener),
@@ -91,19 +95,6 @@ export function AgentGamesCard(props: AgentGamesCardProps): ReactNode {
   const [editor, setEditor] = useState<EditorDraft | null>(null)
   const [editorStatus, setEditorStatus] = useState<'idle' | 'loading' | 'saving' | 'error'>('idle')
   const [tab, setTab] = useState<'source' | 'preview'>('source')
-
-  useEffect(() => {
-    if (!managerOpen) return
-    const closeTopmostDialog = (event: KeyboardEvent): void => {
-      if (event.key !== 'Escape') return
-      // Settings and Modal both listen on document; one Escape belongs to the topmost dialog only.
-      event.preventDefault()
-      event.stopImmediatePropagation()
-      setManagerOpen(false)
-    }
-    document.addEventListener('keydown', closeTopmostDialog, true)
-    return () => { document.removeEventListener('keydown', closeTopmostDialog, true) }
-  }, [managerOpen])
 
   useEffect(() => {
     if (settingsView.status === 'ready' && settingsView.value !== undefined) {
@@ -181,7 +172,7 @@ export function AgentGamesCard(props: AgentGamesCardProps): ReactNode {
 
   const startCreate = (): void => {
     setOpenId('__new__')
-    setEditor({ mode: 'create', id: '', name: '', requires: '', rules: '# 新游戏\n\n' })
+    setEditor({ mode: 'create', id: '', name: '', requires: '', rules: `# ${t('newGame')}\n\n` })
     setEditorStatus('idle')
     setTab('source')
   }
@@ -289,7 +280,7 @@ export function AgentGamesCard(props: AgentGamesCardProps): ReactNode {
 
   return (
     <>
-      <li className={css.summaryCard} data-plugin-card="agent-games">
+      <div className={css.summaryCard} data-plugin-card="agent-games">
         <span className={css.summaryText}>
           <strong className={css.summaryName}>{t('title')}</strong>
           <span className={css.summaryDescription}>{t('description')}</span>
@@ -297,7 +288,7 @@ export function AgentGamesCard(props: AgentGamesCardProps): ReactNode {
         <button className={css.openManager} type="button" onClick={() => { setManagerOpen(true) }}>
           {t('openManager')}
         </button>
-      </li>
+      </div>
       <Modal
         open={managerOpen}
         onClose={() => { setManagerOpen(false) }}

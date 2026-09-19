@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
+import { inspectHost } from './host.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const packageDir = path.join(root, 'packages', 'dsh-agent-games')
@@ -13,6 +14,7 @@ const checkout = process.env.DSH_CHECKOUT
 if (!checkout || !path.isAbsolute(checkout) || !fs.existsSync(path.join(checkout, 'packages'))) {
   throw new Error('Set DSH_CHECKOUT to an absolute Harness checkout with prepared Host declarations')
 }
+const hostPackages = inspectHost(checkout, manifest, true)
 for (const file of manifest.files) {
   if (!file.startsWith('lib') && !fs.existsSync(path.join(packageDir, file))) throw new Error(`Missing package input: ${file}`)
 }
@@ -34,22 +36,7 @@ function link(name, target, parent = path.join(root, 'node_modules')) {
   }
   fs.symlinkSync(target, destination, process.platform === 'win32' ? 'junction' : 'dir')
 }
-function linkPackage(directory) {
-  const file = path.join(directory, 'package.json')
-  if (!fs.existsSync(file)) return
-  const { name } = JSON.parse(fs.readFileSync(file, 'utf8'))
-  if (name?.startsWith('@deepseek-ai/')) link(name, directory)
-}
-for (const group of fs.readdirSync(path.join(checkout, 'packages'), { withFileTypes: true })) {
-  if (!group.isDirectory()) continue
-  const directory = path.join(checkout, 'packages', group.name)
-  for (const child of fs.readdirSync(directory, { withFileTypes: true })) {
-    if (child.isDirectory()) linkPackage(path.join(directory, child.name))
-  }
-}
-for (const child of fs.readdirSync(path.join(checkout, 'vendor'), { withFileTypes: true })) {
-  if (child.isDirectory()) linkPackage(path.join(checkout, 'vendor', child.name))
-}
+for (const [name, { directory }] of hostPackages) link(name, directory)
 if (fs.readFileSync(path.join(packageDir, 'tsconfig.json'), 'utf8').includes('./harness/')) link('harness', checkout, packageDir)
 const dependencies = path.join(root, 'node_modules')
 const compiler = path.join(dependencies, 'typescript/bin/tsc')

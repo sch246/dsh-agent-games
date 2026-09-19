@@ -1,4 +1,4 @@
-/** Browser contribution for the official Plugins configuration page. */
+/** Browser contribution for this bundle's native Plugins configuration page. */
 
 import type {} from '@deepseek-ai/dsh-api-remotes/client'
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
@@ -6,7 +6,7 @@ import type { ConnectionHandle } from '@deepseek-ai/dsh-client-connection/client
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings-plugins/client'
+import type {} from '@deepseek-ai/dsh-client-ui-plugin-manager/client'
 import { AgentGamesCard, type AgentGamesCardInjected, type AgentGamesSettings } from './AgentGamesCard.js'
 import { createAgentGamesClient } from './api.js'
 import { en, zh, type AgentGamesLocaleKey } from './locales.js'
@@ -28,7 +28,7 @@ function decodeSettings(section: unknown): AgentGamesSettings | undefined {
   return typeof gamesDir === 'string' ? { gamesDir } : undefined
 }
 
-/** Register exactly one keyed plugin card backed by the generic Connection RPC. */
+/** Register the bundle configuration backed by the generic Connection RPC. */
 export function apply(ctx: ClientContext): void {
   ctx.effect(() => installStyles(), 'dsh-agent-games: browser styles')
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-agent-games: dictionaries')
@@ -53,9 +53,9 @@ export function apply(ctx: ClientContext): void {
     inventory: async () => unwrap(await ctx.remote.pluginInventory.list(), 'pluginInventory.list'),
   })
 
-  ctx.slots.inject('settings.plugin.item', () => ctx.slots.register({
-    name: 'settings.plugin.item',
-    key: SETTINGS_NS,
+  ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
+    name: 'plugins.bundle.config',
+    key: '@dsh-external/dsh-agent-games',
     locale: NS,
     inject: injected,
   }, AgentGamesCard))

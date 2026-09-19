@@ -12,7 +12,7 @@ test('published client artifact declares the complete dynamic injection graph', 
     '@deepseek-ai/dsh-client-locale',
     '@deepseek-ai/dsh-client-ui-renderer',
     '@deepseek-ai/dsh-client-ui-settings',
-    '@deepseek-ai/dsh-client-ui-settings-plugins',
+    '@deepseek-ai/dsh-client-ui-plugin-manager',
   ])
 
   const artifact = new URL(pkg.exports['./client'].default, root)
@@ -20,6 +20,8 @@ test('published client artifact declares the complete dynamic injection graph', 
   const bundle = await readFile(artifact, 'utf8')
   assert.match(bundle, /window\.__ModuleLoader__\.load\(/u)
   assert.doesNotMatch(bundle, /dsh-client-runtime/u)
+  assert.doesNotMatch(bundle, /settings\.plugin\.item/u)
+  assert.match(bundle, /plugins\.bundle\.config/u)
   const runtimeImports = [...new Set([...bundle.matchAll(/require\("([^"]+)"\)/gu)].map(match => match[1]))]
   assert.deepEqual(runtimeImports.sort(), [
     '@deepseek-ai/dsh-client-ui-primitives',

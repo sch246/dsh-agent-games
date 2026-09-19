@@ -61,6 +61,10 @@ function inspect() {
 }
 const mutate = flag === '--install' || flag === '--remove'
 if (mutate) {
+  if (operation === 'setup') {
+    const { inspectHost } = await import('./host.mjs')
+    inspectHost(checkout, manifest)
+  }
   const cli = path.join(checkout, 'apps/cli/lib/bin.js')
   if (!fs.existsSync(cli)) throw new Error('Build the selected Host CLI before profile transactions')
   if (operation === 'setup' && manifest.main && !fs.existsSync(path.join(packageDir, manifest.main))) throw new Error('Run the plugin build before setup --install')

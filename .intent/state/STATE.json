@@ -1,7 +1,7 @@
 {
   "$schema": "meta-intent/0.2/state",
   "id": "dsh-agent-games",
-  "revision": "0.1.0-draft.5",
+  "revision": "0.1.0-draft.8",
   "status": "draft",
   "document": "STATE.md",
   "logs": [
@@ -9,7 +9,8 @@
     "../logs/2026-09-01-quick-undercover-and-manager-confirmation.md",
     "../logs/2026-09-05-additional-game-prompts.md",
     "../logs/2026-09-06-maintenance-map.md",
-    "../logs/2026-09-07-workspace-operations.md"
+    "../logs/2026-09-07-workspace-operations.md",
+    "../logs/2026-09-19-harness-0.1.6.md"
   ],
   "protocol": {
     "id": "meta-intent",
@@ -24,8 +25,8 @@
       "id": "target.deepseek-harness",
       "kind": "git-repository",
       "uri": "https://github.com/deepseek-ai/deepseek-harness.git",
-      "revision": "0a53fb55bea101816fa226bb964ae2bed71c343b",
-      "scope": "alpha.2-realization-target"
+      "revision": "ddefc45fbc7f8e46dd73185e68295696d1297887",
+      "scope": "official dsh-v0.1.6-alpha.2 source target; deployment and later compatibility require verification"
     },
     {
       "id": "implementation.dsh-agent-games",
